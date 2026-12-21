@@ -1,13 +1,13 @@
 name: Repository Maintenance
 
 # Routine repository hygiene: keeps tracked files and configs consistent.
-# Runs on every push, on pull requests (check only), and on all branches every hour.
+# Runs on every commit pushed to any branch (cleans that branch), and sweeps
+# all branches automatically 4 times a day (00:17, 06:17, 12:17, 18:17 UTC).
 on:
   push:
     branches: ["**"]
-  pull_request:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 0,6,12,18 * * *"
   workflow_dispatch:
 
 permissions:
